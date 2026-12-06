@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biolila · Catalogue</title>
+<meta name="description" content="C'Logistique vous propose un nouvel arrivage de la marque Biolila : catalogue numérique.">
+<meta property="og:title" content="Biolila · Nouvel arrivage · C'Logistique">
+<meta property="og:image" content="pages/p00.webp">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, soigné, cosmétique
+   IDEA: un livret imprimé que l'on feuillette sur une table claire
+   PICTURE: le livre ouvert au centre, pages qui tournent
+   COLOUR and TYPE: crème, vert feuille du logo #ACC864, gris logo #6D6E70 ; Jost
+   LAYOUT: barre logo, livre, commandes, vignettes */
+:root{color-scheme:light dark;--bg:light-dark(#EEF2E4,#1B2014);--paper:light-dark(#FBF8F5,#262C1D);--ink:light-dark(#3F4042,#E9ECE2);--soft:light-dark(#6D6E70,#B4B9AA);--leaf:#ACC864;--deep:light-dark(#5F7F25,#C3DC86);--line:light-dark(#D7E0C2,#3A4330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px)}
+.top img{height:34px;width:auto;display:block}
+:root[data-theme=dark] .top img{filter:brightness(1.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top img{filter:brightness(1.9)}}
+.top p{margin:0;font-size:14px;color:var(--soft);text-align:right}
+.top p b{color:var(--deep);font-weight:600}
+</style>
+<header class="top">
+  <img src="logo.png" alt="Biolila" width="1320" height="368">
+  <p><b>C'Logistique</b> · Nouvel arrivage Biolila</p>
+</header>
+
+<style>
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px max(3vw,12px)}
+.wrap{width:min(94vw,calc((100svh - 320px) * 1.6),1500px)}
+@media (max-aspect-ratio:1/1),(max-width:620px){.wrap{width:min(94vw,calc((100svh - 320px) * .8))}}
+.book{width:100%;position:relative}
+.wrap{position:relative;touch-action:pan-y}
+.mir{position:absolute!important;left:0;top:0;transform:scaleX(-1);visibility:hidden;pointer-events:none}
+.book .stf__parent{filter:drop-shadow(0 18px 28px rgba(40,50,20,.22))}
+.load{aspect-ratio:4/5;max-width:560px;margin:auto;display:grid;place-items:center;background:var(--paper);border-radius:6px;color:var(--soft);font-size:15px}
+</style>
+<main class="stage">
+  <div class="wrap"><div class="book mir" id="mbook" aria-hidden="true"></div><div class="book" id="book"><div class="load" id="load">Ouverture du catalogue…</div></div></div>
+</main>
+
+<style>
+.ctrl{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;touch-action:manipulation;transition:transform .15s}
+.ctrl button:active{transform:scale(.95)}
+.ctrl button:focus-visible,.thumbs button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.ctrl svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.count{min-width:150px;text-align:center;font-size:15px;color:var(--soft)}
+.count b{color:var(--ink);font-weight:600}
+</style>
+<nav class="ctrl" aria-label="Pages">
+  <button id="prev" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="count" aria-live="polite"><b id="cur">Couverture</b><br><span id="num">1 / 11</span></div>
+  <button id="next" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="full" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<style>
+.thumbs{flex:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(4vw,16px) 18px;scrollbar-width:thin}
+.thumbs button{flex:none;scroll-snap-align:center;width:64px;border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.thumbs img{width:64px;height:80px;object-fit:cover;border-radius:4px;border:2px solid transparent;display:block;background:var(--paper)}
+.thumbs button[aria-current=true] img{border-color:var(--leaf)}
+.thumbs span{display:block;font-size:13px;line-height:1.2;margin-top:4px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 16px}
+</style>
+<div class="thumbs" id="thumbs" aria-label="Aller à une page"></div>
+<p class="foot">Distribué par C'Logistique · Couverture Ouest DZ · Bir El Djir, Oran · 0550 78 00 99</p>
+
+<script src="page-flip.browser.js"></script>
+<script>
+{
+const names=["Couverture","Sérum niacinamide","Crème hydratante","CC crème","Contour des yeux","Toner","Huile nettoyante","Crème de jour","Crème de nuit","Gel nettoyant","Votre routine"];
+const real=names.map((_,i)=>`pages/p${String(i).padStart(2,"0")}.webp`);
+const pages=[...real.slice(0,10),"pages/blank.webp",real[10]];
+const pageOf=k=>k<10?k:11, realOf=i=>i<10?i:(i===11?10:-1);
+const book=document.getElementById("book"),cur=document.getElementById("cur"),num=document.getElementById("num");
+const prev=document.getElementById("prev"),next=document.getElementById("next"),thumbs=document.getElementById("thumbs");
+thumbs.innerHTML=names.map((n,k)=>`<button data-k="${k}" aria-label="${n}"><img src="${real[k]}" alt="" loading="lazy" width="64" height="80"><span>${n}</span></button>`).join("");
+let pf=null;
+const show=i=>{
+  const last=pages.length-1, portrait=!pf||pf.getOrientation()==="portrait";
+  let idx=[i];
+  if(!portrait&&i>0&&i<last){const a=i%2?i:i-1;idx=[a,a+1]}
+  const ks=idx.map(realOf).filter(k=>k>=0);
+  cur.textContent=ks.map(k=>names[k]).join(" · ");
+  num.textContent=(ks.length>1?`${ks[0]+1}–${ks[1]+1}`:`${ks[0]+1}`)+` / ${names.length}`;
+  prev.disabled=i<=0;next.disabled=i>=last;
+  for(const t of thumbs.children)t.setAttribute("aria-current",String(ks.includes(+t.dataset.k)));
+  const on=thumbs.querySelector(`[data-k="${ks[0]}"]`);if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+};
+const OPT={width:540,height:675,size:"stretch",minWidth:240,maxWidth:1080,minHeight:300,maxHeight:1350,autoSize:true,showCover:true,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:900,useMouseEvents:false};
+const LAST=pages.length-1;
+const mpages=pages.slice().reverse().map(p=>p.replace('.webp','m.webp'));
+let mf=null, busy=false;
+const mbook=document.getElementById("mbook");
+const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const portrait=()=>pf&&pf.getOrientation()==="portrait";
+const start=()=>{
+  book.innerHTML="";
+  pf=new St.PageFlip(book,OPT);
+  pf.loadFromImages(pages);
+  mf=new St.PageFlip(mbook,OPT);
+  mf.loadFromImages(mpages);
+  let was=0;
+  pf.on("flip",e=>{const i=e.data;if(i===10&&portrait()){const go=was<10?11:9;was=go;pf.turnToPage(go);show(go);return}was=i;show(i)});
+  pf.on("changeOrientation",()=>show(pf.getCurrentPageIndex()));
+  show(0);
+};
+// backward on phones: play the same page curl, mirrored, so the page turns the other way
+async function goBack(j){
+  if(!pf||busy)return; const i=pf.getCurrentPageIndex(); if(j<0||j>=i)return;
+  if(j===10)j=9;
+  if(!portrait()){ pf.flip(j); return; }
+  busy=true; show(j);
+  mf.turnToPage(LAST-i); mbook.style.visibility="visible"; await raf2();
+  book.style.visibility="hidden";
+  const done=async()=>{ mf.off("flip"); pf.turnToPage(j); await raf2(); book.style.visibility="visible"; mbook.style.visibility="hidden"; busy=false; show(j); };
+  mf.on("flip",done);
+  mf.flip(LAST-j);
+}
+function goNext(){ if(pf&&!busy)pf.flipNext(); }
+function goPrev(){ if(!pf||busy)return; const i=pf.getCurrentPageIndex(); if(!portrait()){pf.flipPrev();return} goBack(i===11?9:i-1); }
+let left=pages.length;
+pages.forEach(s=>{const im=new Image();im.onload=im.onerror=()=>{left--;document.getElementById("load")&&(document.getElementById("load").textContent=`Ouverture du catalogue… ${pages.length-left}/${pages.length}`);if(!left)start()};im.src=s});
+mpages.forEach(s=>{const im=new Image();im.src=s});
+prev.addEventListener("click",goPrev);
+next.addEventListener("click",goNext);
+thumbs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!pf||busy)return;const p=pageOf(+b.dataset.k),i=pf.getCurrentPageIndex();if(p<i)goBack(p);else if(p>i)pf.flip(p)});
+document.addEventListener("keydown",e=>{if(!pf)return;if(e.key==="ArrowLeft")goPrev();if(e.key==="ArrowRight")goNext()});
+// swipe and tap on the book
+{ const w=document.querySelector(".wrap"); let x0=null,y0=0;
+  w.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY});
+  w.addEventListener("pointerup",e=>{ if(x0===null)return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ dx<0?goNext():goPrev(); }
+    else if(Math.abs(dx)<8&&Math.abs(dy)<8){ const r=w.getBoundingClientRect(); (e.clientX-r.left)<r.width/2?goPrev():goNext(); } });
+}
+document.getElementById("full").addEventListener("click",async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(_){}});
+}
+</script>
+</body>
+</html>
